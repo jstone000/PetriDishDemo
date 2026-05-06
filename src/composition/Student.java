@@ -1,12 +1,14 @@
 package composition;
 
-public class Student extends Address {
+public class Student  {
 
     private String name;
     private int age;
+    // This line allows for address to not be inherited.
+    private Address address;
 
     public Student(String streetAddress, int zipCode, String state, String phone, String name, int age) {
-        super(streetAddress, zipCode, state, phone);
+        address = new Address(streetAddress, zipCode, state, phone);
         this.name = name;
         this.age = age;
     }
@@ -26,4 +28,13 @@ public class Student extends Address {
     public void setName(String name) {
         this.name = name;
     }
+
+    public String getStreetAddress() {
+        return address.getStreetAddress();
+    }
+
+    public String getState() {
+        return address.getState();
+    }
+
 }
